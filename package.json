@@ -1,0 +1,14 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "echo 'Static site, no build step required'",
+    "lint": "echo 'No lint required'"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "resend": "^6.40.1"
+  }
+}

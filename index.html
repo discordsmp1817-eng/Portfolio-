@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pavan Ambulkar | Freelance Web Developer</title>
+  <meta name="description" content="Freelance web developer building fast, modern, responsive websites for small businesses and startups.">
+
+  <!-- Entry animation flag: runs before first paint so the site never flashes before the intro.
+       Set RESPECT_REDUCED_MOTION to true if you want visitors whose system has "reduce motion"
+       turned on (common on Windows laptops with animations off) to skip the intro. -->
+  <script>
+    (function () {
+      var RESPECT_REDUCED_MOTION = false;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!(RESPECT_REDUCED_MOTION && reduce)) {
+        document.documentElement.classList.add('intro-active');
+        // Safety net: never leave the site locked if something goes wrong
+        setTimeout(function () {
+          document.documentElement.classList.remove('intro-active', 'intro-wipe');
+        }, 9000);
+      }
+    })();
+  </script>
+
+  <!-- Site icon (replaces the stale icon your browser cached for 127.0.0.1:5500) -->
+  <link rel="icon" type="image/jpeg" href="/logo.jpg?v=2">
+  <link rel="apple-touch-icon" href="/logo.jpg?v=2">
+
+  <!-- Plus Jakarta Sans & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Entry animation overlay (the flying logo is created by script.js) -->
+  <div class="intro-overlay" id="introOverlay" aria-hidden="true"></div>
+
+  <!-- Hyperspeed animated background (see hyperspeed.js) -->
+  <div class="hyperspeed-container" id="hyperspeed" aria-hidden="true"></div>
+
+  <!-- Custom Mouse Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Navigation -->
+  <header class="header" id="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo" aria-label="Pavan Ambulkar, back to top"><span class="logo-mark"></span></a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <a href="#services" class="nav-link" data-section="services">Services</a>
+        <a href="#work" class="nav-link" data-section="work">Work</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-dark nav-btn">
+          <span class="nav-btn-dot"></span>
+          <span>Hire Me</span>
+          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+        </a>
+        <button class="mobile-toggle" id="menuToggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Scroll progress line -->
+      <span class="nav-progress" id="navProgress" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-nav-links">
+      <a href="#services" class="mobile-link" style="--i:0"><span class="mobile-num">01</span>Services</a>
+      <a href="#work" class="mobile-link" style="--i:1"><span class="mobile-num">02</span>Work</a>
+      <a href="#about" class="mobile-link" style="--i:2"><span class="mobile-num">03</span>About</a>
+      <a href="#contact" class="mobile-link" style="--i:3"><span class="mobile-num">04</span>Contact</a>
+      <a href="#contact" class="btn btn-dark mobile-btn" style="--i:4">Hire Me</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-container">
+        <div class="hero-top" data-reveal="down" data-reveal-dur="700" data-reveal-delay="0">
+          <div class="tag badge-pulse">
+            <span class="pulse-dot"></span>
+            Freelance Web Developer
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <h1 class="hero-title" data-reveal="left" data-reveal-dur="800" data-reveal-delay="80">
+            <span class="line-mask"><span class="line-reveal">Modern Websites for</span></span>
+            <span class="line-mask"><span class="line-reveal"><span class="text-gradient">Real Businesses.</span></span></span>
+          </h1>
+
+          <div class="hero-subrow">
+            <p class="hero-desc" data-reveal="up" data-reveal-dur="750" data-reveal-delay="150">
+              I design and build fast, responsive websites that help small businesses and startups look professional, get found online and turn visitors into customers.
+            </p>
+            <div class="hero-ctas" data-reveal="up" data-reveal-dur="750" data-reveal-delay="240">
+              <a href="#contact" class="btn btn-dark">
+                Get Free Consultation
+                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+              <a href="#work" class="btn btn-ghost">View Work</a>
+            </div>
+          </div>
+
+          <div class="hero-chips" data-reveal="right" data-reveal-dur="750" data-reveal-delay="280">
+            <span class="tag">Responsive Design</span>
+            <span class="tag">Fast Loading</span>
+            <span class="tag">SEO Friendly</span>
+            <span class="tag">Clean Code</span>
+          </div>
+        </div>
+
+        <div class="hero-bottom" data-reveal="up" data-reveal-dur="700" data-reveal-delay="340">
+          <div class="social-tags">
+            <a href="#" class="link-underline social-link">LinkedIn</a>
+            <a href="#" class="link-underline social-link">GitHub</a>
+            <a href="#" class="link-underline social-link">Twitter / X</a>
+          </div>
+          <a href="#services" class="scroll-down">
+            <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+            Scroll
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+
+      <div class="container">
+        <div class="section-head text-light">
+          <div>
+            <span class="tag tag-light" data-reveal="down" data-reveal-dur="600">What I Do</span>
+            <h2 class="section-title" data-reveal="left" data-reveal-dur="800">My Services</h2>
+          </div>
+          <p class="section-intro" data-reveal="right" data-reveal-dur="750" data-reveal-delay="100">Everything your business needs to get online and grow: from the first sketch to a launched, fast and easy-to-use website.</p>
+        </div>
+
+        <div class="services-creative-grid">
+          <!-- Service 1 -->
+          <div class="creative-service-card" data-tilt data-reveal="up" data-reveal-dur="750" data-reveal-delay="0">
+            <div class="service-glow-orb"></div>
+            <div class="service-top-row">
+              <span class="service-index">01</span>
+              <div class="service-badge-pill">Design</div>
+            </div>
+            <h3 class="service-name">UI/UX Design</h3>
+            <p class="service-summary">Clean, modern layouts that are easy to use and guide visitors naturally towards getting in touch or buying.</p>
+            <div class="service-features">
+              <div class="feature-item"><span class="feature-dot"></span>Wireframes &amp; clickable prototypes</div>
+              <div class="feature-item"><span class="feature-dot"></span>Mobile-first, responsive layouts</div>
+              <div class="feature-item"><span class="feature-dot"></span>Clear, conversion-focused user flows</div>
+            </div>
+            <div class="service-footer-visual">
+              <div class="bar-visual"><span style="width: 90%;"></span></div>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="creative-service-card" data-tilt data-reveal="up" data-reveal-dur="750" data-reveal-delay="120">
+            <div class="service-glow-orb"></div>
+            <div class="service-top-row">
+              <span class="service-index">02</span>
+              <div class="service-badge-pill">Development</div>
+            </div>
+            <h3 class="service-name">Web Development</h3>
+            <p class="service-summary">Fast, accessible websites built with clean code, from simple landing pages to full business websites.</p>
+            <div class="service-features">
+              <div class="feature-item"><span class="feature-dot"></span>Business sites &amp; landing pages</div>
+              <div class="feature-item"><span class="feature-dot"></span>Works on every screen size</div>
+              <div class="feature-item"><span class="feature-dot"></span>Speed &amp; SEO best practices</div>
+            </div>
+            <div class="service-footer-visual">
+              <div class="bar-visual"><span style="width: 95%;"></span></div>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="creative-service-card" data-tilt data-reveal="up" data-reveal-dur="750" data-reveal-delay="240">
+            <div class="service-glow-orb"></div>
+            <div class="service-top-row">
+              <span class="service-index">03</span>
+              <div class="service-badge-pill">Advisory</div>
+            </div>
+            <h3 class="service-name">Consulting</h3>
+            <p class="service-summary">Honest, practical advice on your website and online presence before you spend on building or redesigning.</p>
+            <div class="service-features">
+              <div class="feature-item"><span class="feature-dot"></span>Website &amp; UX audits</div>
+              <div class="feature-item"><span class="feature-dot"></span>Project scoping &amp; planning</div>
+              <div class="feature-item"><span class="feature-dot"></span>SEO &amp; conversion guidance</div>
+            </div>
+            <div class="service-footer-visual">
+              <div class="bar-visual"><span style="width: 85%;"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Process Marquee Banner -->
+        <div class="creative-marquee-banner" data-reveal="up" data-reveal-dur="700">
+          <div class="marquee-track">
+            <span>DISCOVERY ✦ DESIGN ✦ DEVELOPMENT ✦ TESTING ✦ LAUNCH ✦ SUPPORT ✦</span>
+            <span aria-hidden="true">DISCOVERY ✦ DESIGN ✦ DEVELOPMENT ✦ TESTING ✦ LAUNCH ✦ SUPPORT ✦</span>
+            <span aria-hidden="true">DISCOVERY ✦ DESIGN ✦ DEVELOPMENT ✦ TESTING ✦ LAUNCH ✦ SUPPORT ✦</span>
+            <span aria-hidden="true">DISCOVERY ✦ DESIGN ✦ DEVELOPMENT ✦ TESTING ✦ LAUNCH ✦ SUPPORT ✦</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section class="work-section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag" data-reveal="down" data-reveal-dur="600">Featured Projects</span>
+            <h2 class="section-title" data-reveal="left" data-reveal-dur="800">Real Projects.<br>Real Clients.</h2>
+          </div>
+          <a href="#contact" class="link-underline all-link" data-reveal="right" data-reveal-dur="700" data-reveal-delay="100">Have a project in mind?</a>
+        </div>
+
+        <div class="projects-list">
+          <!-- Hoss Electronics -->
+          <a href="https://hosselectronics.com" target="_blank" rel="noopener noreferrer" class="project-card project-card-showcase" aria-label="Hoss Electronics — visit hosselectronics.com" data-reveal="up" data-reveal-dur="750" data-reveal-delay="0">
+            <div class="project-head" data-reveal="zoom" data-reveal-dur="650" data-reveal-delay="40">
+              <div class="project-meta">
+                <span class="project-num">01</span>
+                <span class="project-cat">Corporate Website · Web Design · Development</span>
+              </div>
+              <div class="project-year-wrap">
+                <span class="project-year">2026</span>
+                <div class="project-arrow-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-preview-wrap" data-reveal="zoom" data-reveal-dur="750" data-reveal-delay="80">
+              <div class="project-preview-frame">
+                <img
+                  src="/public/assets/aistudio/image_fed10ddd.png"
+                  alt="Hoss Electronics live website preview"
+                  referrerpolicy="no-referrer"
+                  loading="lazy"
+                >
+                <div class="project-preview-scrim" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="project-showcase-footer">
+              <div class="project-showcase-copy">
+                <h3 class="project-title">Hoss Electronics</h3>
+                <p class="project-desc" data-reveal="up" data-reveal-dur="700" data-reveal-delay="120">A corporate website for an electronics manufacturing services company covering PCB assembly, box build, cable harness and prototyping, with dedicated service pages and a clear path to request a quote.</p>
+              </div>
+              <div class="project-showcase-actions">
+                <div class="project-tags" data-reveal="zoom" data-reveal-dur="650" data-reveal-delay="160">
+                  <span class="tag">Corporate Website</span>
+                  <span class="tag">Responsive</span>
+                  <span class="tag">hosselectronics.com</span>
+                </div>
+                <span class="project-link">
+                  Visit live site
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Vasu Bakery -->
+          <a href="https://vasubakery.vercel.app" target="_blank" rel="noopener noreferrer" class="project-card project-card-showcase" aria-label="Vasu Bakery — visit vasubakery.vercel.app" data-reveal="up" data-reveal-dur="750" data-reveal-delay="0">
+            <div class="project-head" data-reveal="zoom" data-reveal-dur="650" data-reveal-delay="40">
+              <div class="project-meta">
+                <span class="project-num">02</span>
+                <span class="project-cat">E-Commerce · Web Design · Development</span>
+              </div>
+              <div class="project-year-wrap">
+                <span class="project-year">2026</span>
+                <div class="project-arrow-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-preview-wrap" data-reveal="zoom" data-reveal-dur="750" data-reveal-delay="80">
+              <div class="project-preview-frame">
+                <img
+                  src="/public/assets/aistudio/image_34b78c23.png"
+                  alt="Vasu Bakery live website preview"
+                  referrerpolicy="no-referrer"
+                  loading="lazy"
+                >
+                <div class="project-preview-scrim" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="project-showcase-footer">
+              <div class="project-showcase-copy">
+                <h3 class="project-title">Vasu Bakery</h3>
+                <p class="project-desc" data-reveal="up" data-reveal-dur="700" data-reveal-delay="120">A modern e-commerce and showcase website for Vasu Bakery, featuring delicious product collections, cake ordering options, and a clean responsive customer interface.</p>
+              </div>
+              <div class="project-showcase-actions">
+                <div class="project-tags" data-reveal="zoom" data-reveal-dur="650" data-reveal-delay="160">
+                  <span class="tag">E-Commerce</span>
+                  <span class="tag">Responsive</span>
+                  <span class="tag">vasubakery.vercel.app</span>
+                </div>
+                <span class="project-link">
+                  Visit live site
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- National Bakery -->
+          <a href="https://nationalbakeryvadodara.vercel.app" target="_blank" rel="noopener noreferrer" class="project-card project-card-showcase" aria-label="National Bakery — visit nationalbakeryvadodara.vercel.app" data-reveal="up" data-reveal-dur="750" data-reveal-delay="0">
+            <div class="project-head" data-reveal="zoom" data-reveal-dur="650" data-reveal-delay="40">
+              <div class="project-meta">
+                <span class="project-num">03</span>
+                <span class="project-cat">Local Business · Bakery · Web Design</span>
+              </div>
+              <div class="project-year-wrap">
+                <span class="project-year">2026</span>
+                <div class="project-arrow-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-preview-wrap" data-reveal="zoom" data-reveal-dur="750" data-reveal-delay="80">
+              <div class="project-preview-frame">
+                <img
+                  src="/public/assets/aistudio/image_711f1181.png"
+                  alt="National Bakery live website preview"
+                  referrerpolicy="no-referrer"
+                  loading="lazy"
+                >
+                <div class="project-preview-scrim" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="project-showcase-footer">
+              <div class="project-showcase-copy">
+                <h3 class="project-title">National Bakery</h3>
+                <p class="project-desc" data-reveal="up" data-reveal-dur="700" data-reveal-delay="120">A vibrant business website for National Bakery in Vadodara, highlighting artisanal breads, custom cakes, specialty sweets, and store contact info.</p>
+              </div>
+              <div class="project-showcase-actions">
+                <div class="project-tags" data-reveal="zoom" data-reveal-dur="650" data-reveal-delay="160">
+                  <span class="tag">Bakery</span>
+                  <span class="tag">Responsive</span>
+                  <span class="tag">nationalbakeryvadodara.vercel.app</span>
+                </div>
+                <span class="project-link">
+                  Visit live site
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <!-- Left info -->
+        <div class="about-left">
+          <!-- To use a real photo: replace the initials block with <img src="your-photo.jpg" alt="Pavan Ambulkar"> -->
+          <div class="about-avatar about-avatar-media" aria-hidden="true" data-reveal="left" data-reveal-dur="800">
+            <img src="/src/assets/images/pavan_ambulkar_logo_1795758911320.jpg" alt="Pavan Ambulkar Logo">
+            <span class="about-avatar-badge"><span class="pulse-dot"></span>Available</span>
+          </div>
+
+          <span class="tag" data-reveal="down" data-reveal-dur="650">About Me</span>
+          <h2 class="section-title about-heading" data-reveal="right" data-reveal-dur="800" data-reveal-delay="80">
+            Hi, I'm<br>
+            <em class="text-muted">Pavan Ambulkar.</em>
+          </h2>
+          <p class="about-text" data-reveal="right" data-reveal-dur="750" data-reveal-delay="140">
+            I'm a freelance web developer and designer with 2-3 years of experience helping small businesses and startups get online with fast, good-looking websites that people actually enjoy using.
+          </p>
+          <p class="about-text" data-reveal="right" data-reveal-dur="750" data-reveal-delay="220">
+            I handle both design and development, so you work with one person from the first idea to launch day. Clear communication, honest timelines and clean work on every project.
+          </p>
+
+          <div class="stats-row stats-row-3">
+            <div class="stat-item" data-reveal="up" data-reveal-dur="700" data-reveal-delay="0">
+              <div class="stat-number" data-count-to="3">3</div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item" data-reveal="up" data-reveal-dur="700" data-reveal-delay="120">
+              <div class="stat-number" data-count-to="3">3</div>
+              <div class="stat-label">Projects Delivered</div>
+            </div>
+            <div class="stat-item" data-reveal="up" data-reveal-dur="700" data-reveal-delay="240">
+              <div class="stat-number" data-count-to="24" data-count-suffix="h">24h</div>
+              <div class="stat-label">Reply Time</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: what you get -->
+        <div class="about-right">
+          <div class="value-grid">
+            <div class="value-card" data-reveal="up" data-reveal-dur="750" data-reveal-delay="0">
+              <div class="value-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>
+              </div>
+              <div>
+                <h3 class="value-title">Clean, modern design</h3>
+                <p class="value-text">Sharp layouts that represent your brand well and stay out of your visitors' way.</p>
+              </div>
+            </div>
+            <div class="value-card" data-reveal="up" data-reveal-dur="750" data-reveal-delay="120">
+              <div class="value-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              </div>
+              <div>
+                <h3 class="value-title">Built to perform</h3>
+                <p class="value-text">Lightweight code, optimised images and SEO basics from day one.</p>
+              </div>
+            </div>
+            <div class="value-card" data-reveal="up" data-reveal-dur="750" data-reveal-delay="240">
+              <div class="value-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              </div>
+              <div>
+                <h3 class="value-title">Clear communication</h3>
+                <p class="value-text">Regular updates, honest timelines and no surprises along the way.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-block">
+            <p class="stack-label" data-reveal="left" data-reveal-dur="650">Core Tech Stack</p>
+            <div class="stack-tags">
+              <span class="tag stack-chip" data-reveal="zoom" data-reveal-dur="650" data-reveal-delay="0">HTML5</span>
+              <span class="tag stack-chip" data-reveal="zoom" data-reveal-dur="650" data-reveal-delay="120">CSS</span>
+              <span class="tag stack-chip" data-reveal="zoom" data-reveal-dur="650" data-reveal-delay="240">JavaScript</span>
+              <span class="tag stack-chip" data-reveal="zoom" data-reveal-dur="650" data-reveal-delay="360">React</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag" data-reveal="down" data-reveal-dur="650">How I Work</span>
+            <h2 class="section-title" data-reveal="left" data-reveal-dur="800">A Simple &amp;<br>Transparent Process</h2>
+          </div>
+          <p class="section-intro" data-reveal="right" data-reveal-dur="750" data-reveal-delay="100">Six clear steps from the first conversation to launch, so you always know what's happening and what comes next.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="process-node">
+              <div class="process-num" data-reveal="zoom" data-reveal-dur="650">01</div>
+            </div>
+            <div class="process-card-body" data-reveal="left" data-reveal-dur="750">
+              <span class="process-watermark" aria-hidden="true">01</span>
+              <span class="process-phase">Phase 01</span>
+              <h3 class="process-title">Discovery</h3>
+              <p class="process-text">We talk through your goals, your audience and what success looks like.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-node">
+              <div class="process-num" data-reveal="zoom" data-reveal-dur="650">02</div>
+            </div>
+            <div class="process-card-body" data-reveal="right" data-reveal-dur="750">
+              <span class="process-watermark" aria-hidden="true">02</span>
+              <span class="process-phase">Phase 02</span>
+              <h3 class="process-title">Planning</h3>
+              <p class="process-text">I map out the pages, features and timeline with a clear, agreed scope.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-node">
+              <div class="process-num" data-reveal="zoom" data-reveal-dur="650">03</div>
+            </div>
+            <div class="process-card-body" data-reveal="left" data-reveal-dur="750">
+              <span class="process-watermark" aria-hidden="true">03</span>
+              <span class="process-phase">Phase 03</span>
+              <h3 class="process-title">Design</h3>
+              <p class="process-text">Wireframes and visual design for you to review and approve before any code.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-node">
+              <div class="process-num" data-reveal="zoom" data-reveal-dur="650">04</div>
+            </div>
+            <div class="process-card-body" data-reveal="right" data-reveal-dur="750">
+              <span class="process-watermark" aria-hidden="true">04</span>
+              <span class="process-phase">Phase 04</span>
+              <h3 class="process-title">Development</h3>
+              <p class="process-text">I build a fast, responsive website with clean, maintainable code.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-node">
+              <div class="process-num" data-reveal="zoom" data-reveal-dur="650">05</div>
+            </div>
+            <div class="process-card-body" data-reveal="left" data-reveal-dur="750">
+              <span class="process-watermark" aria-hidden="true">05</span>
+              <span class="process-phase">Phase 05</span>
+              <h3 class="process-title">Testing</h3>
+              <p class="process-text">Device and browser checks, speed tuning and your feedback rounds.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-node">
+              <div class="process-num" data-reveal="zoom" data-reveal-dur="650">06</div>
+            </div>
+            <div class="process-card-body" data-reveal="right" data-reveal-dur="750">
+              <span class="process-watermark" aria-hidden="true">06</span>
+              <span class="process-phase">Phase 06</span>
+              <h3 class="process-title">Launch &amp; Support</h3>
+              <p class="process-text">We go live together, with guidance and support after launch.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS: add a "What Clients Say" section here once you have real client quotes. -->
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+
+      <div class="container contact-grid">
+        <div class="contact-left" data-reveal="left" data-reveal-dur="800" data-reveal-delay="0">
+          <div class="contact-intro">
+            <span class="tag tag-light" data-reveal="down" data-reveal-dur="600" data-reveal-delay="60">Get In Touch</span>
+            <h2 class="contact-title" data-reveal="up" data-reveal-dur="750" data-reveal-delay="100">
+              Let's Build<br>
+              <span class="text-faded">Something</span><br>
+              <span class="text-gradient">Great.</span>
+            </h2>
+            <p class="contact-sub" data-reveal="up" data-reveal-dur="700" data-reveal-delay="160">
+              Have a project in mind or need advice on your website? Send me a message and I'll get back to you within 24 hours.
+            </p>
+          </div>
+
+          <div class="contact-details">
+            <a href="mailto:pavanambulkar18@gmail.com" class="contact-item contact-item-link" data-reveal="up" data-reveal-dur="680" data-reveal-delay="180">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div class="contact-item-body">
+                <div class="contact-meta-label">Direct Email</div>
+                <div class="contact-meta-val">pavanambulkar18@gmail.com</div>
+              </div>
+              <svg class="contact-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+            <div class="contact-item" data-reveal="up" data-reveal-dur="680" data-reveal-delay="260">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <div class="contact-item-body">
+                <div class="contact-meta-label">Location</div>
+                <div class="contact-meta-val">Available Worldwide (Remote)</div>
+              </div>
+            </div>
+            <div class="contact-item" data-reveal="up" data-reveal-dur="680" data-reveal-delay="340">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <div class="contact-item-body">
+                <div class="contact-meta-label">Response Time</div>
+                <div class="contact-meta-val">Within 24 hours</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-right" data-reveal="right" data-reveal-dur="850" data-reveal-delay="0">
+          <div class="form-card">
+            <div class="form-card-header">
+              <span class="form-status-title">Project Inquiry</span>
+              <span class="form-header-meta">Direct to inbox · 24h reply</span>
+            </div>
+
+            <div id="formSuccessMessage" class="form-success hidden">
+              <div class="success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+              <h3>Inquiry Received</h3>
+              <p>Thank you for reaching out. Your project brief has been sent directly to my inbox, and I will review your requirements and reply within 24 hours.</p>
+            </div>
+
+            <form id="contactForm" class="contact-form">
+              <div class="form-row">
+                <div class="form-group" data-reveal="up" data-reveal-dur="650" data-reveal-delay="80">
+                  <label for="name">Your Name</label>
+                  <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+                </div>
+
+                <div class="form-group" data-reveal="up" data-reveal-dur="650" data-reveal-delay="130">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" name="email" placeholder="jane@company.com" required>
+                </div>
+              </div>
+
+              <div class="form-group" data-reveal="up" data-reveal-dur="650" data-reveal-delay="180">
+                <label for="budget">Project Budget (₹)</label>
+                <input type="number" id="budget" name="budget" min="1" step="1" placeholder="e.g. 15000" required>
+              </div>
+
+              <div class="form-group" data-reveal="up" data-reveal-dur="650" data-reveal-delay="230">
+                <label for="message">Project Overview</label>
+                <textarea id="message" name="message" rows="4" placeholder="Tell me about your business, what you need and when you'd like to launch..." required></textarea>
+              </div>
+
+              <div class="submit-btn-wrap" data-reveal="up" data-reveal-dur="700" data-reveal-delay="280">
+                <button type="submit" class="btn btn-light submit-btn" id="submitBtn">
+                  <span>Send Message</span>
+                  <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+
+    <div class="container">
+      <div class="footer-top">
+        <div data-reveal="left" data-reveal-dur="750" data-reveal-delay="0">
+          <span class="footer-logo footer-logo-brand"><img src="/logo.jpg" alt="Logo" class="footer-logo-img"><span>Pavan Ambulkar<span class="logo-dot">.</span></span></span>
+          <p class="footer-tagline">Freelance web developer building fast, modern websites for real businesses.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer" data-reveal="right" data-reveal-dur="750" data-reveal-delay="100">
+          <a href="#services" class="link-underline">Services</a>
+          <a href="#work" class="link-underline">Work</a>
+          <a href="#about" class="link-underline">About</a>
+          <a href="#contact" class="link-underline">Contact</a>
+        </nav>
+
+        <div class="back-to-top-wrap" data-reveal="zoom" data-reveal-dur="650" data-reveal-delay="160">
+          <button class="back-to-top" id="backToTop" aria-label="Scroll to top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-reveal="left" data-reveal-dur="700" data-reveal-delay="80">© 2026 Pavan Ambulkar. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="hyperspeed.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

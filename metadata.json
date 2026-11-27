@@ -1,0 +1,8 @@
+{
+  "name": "Pavan Ambulkar Portfolio",
+  "description": "Modern freelance web developer portfolio website with hyperspeed animations and responsive design.",
+  "requestor": "user",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
