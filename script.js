@@ -1,91 +1,5 @@
 function runPortfolioAnimations() {
 
-  // 0. ENTRY ANIMATION
-  //    Logo appears centered -> travels to the navbar logo -> overlay wipes away to reveal the site
-  (function runEntryAnimation() {
-    const root = document.documentElement;
-    if (!root.classList.contains('intro-active')) return; // skipped (e.g. reduced motion)
-
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
-
-    const overlay = document.getElementById('introOverlay');
-    const navLogo = document.querySelector('.header .logo');
-    let flyLogo = null;
-    let done = false;
-
-    const finish = () => {
-      if (done) return;
-      done = true;
-      root.classList.remove('intro-active', 'intro-wipe');
-      if (flyLogo) flyLogo.remove();
-      if (overlay) overlay.remove();
-      window.dispatchEvent(new CustomEvent('portfolio:intro-wipe'));
-    };
-
-    if (!overlay || !navLogo || !navLogo.animate) { finish(); return; }
-
-    // Wait for the web font so measurements are accurate (but never wait more than 2s)
-    const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-    const timeout = new Promise(resolve => setTimeout(resolve, 2000));
-
-    Promise.race([fontsReady, timeout]).then(() => {
-      // Build the flying logo as a clone of the navbar logo
-      flyLogo = document.createElement('div');
-      flyLogo.className = 'intro-logo';
-      flyLogo.setAttribute('aria-hidden', 'true');
-      flyLogo.innerHTML = navLogo.innerHTML;
-      // The logo mark is sized in em, so this font-size sets the splash size (mark = 1.9 x font-size)
-      flyLogo.style.fontSize = Math.round(Math.min(Math.max(Math.min(window.innerWidth, window.innerHeight) * 0.14, 48), 84)) + 'px';
-      document.body.appendChild(flyLogo);
-
-      // Long names: shrink the big logo so it always fits on screen
-      const maxW = window.innerWidth * 0.84;
-      const naturalW = flyLogo.getBoundingClientRect().width;
-      if (naturalW > maxW) {
-        flyLogo.style.fontSize = (parseFloat(flyLogo.style.fontSize) * maxW / naturalW).toFixed(1) + 'px';
-      }
-
-      // Measure
-      const fly = flyLogo.getBoundingClientRect();           // natural size, top-left at (0,0)
-      const target = navLogo.getBoundingClientRect();        // real navbar logo position
-      const startX = window.innerWidth / 2 - fly.width / 2;
-      const startY = window.innerHeight / 2 - fly.height / 2;
-      const endX = target.left + target.width / 2 - fly.width / 2;
-      const endY = target.top + target.height / 2 - fly.height / 2;
-      const endScale = target.width / fly.width;
-
-      const centered = `translate(${startX}px, ${startY}px) scale(1)`;
-      const docked = `translate(${endX}px, ${endY}px) scale(${endScale})`;
-
-      // Step 1: logo appears in the center
-      const appear = flyLogo.animate([
-        { opacity: 0, transform: `translate(${startX}px, ${startY + 24}px) scale(0.92)` },
-        { opacity: 1, transform: centered }
-      ], { duration: 800, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' });
-
-      appear.onfinish = () => {
-        // Step 2: hold a beat, then travel to the navbar logo position
-        setTimeout(() => {
-          const travel = flyLogo.animate([
-            { transform: centered },
-            { transform: docked }
-          ], { duration: 1100, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'forwards' });
-
-          travel.onfinish = () => {
-            // Step 3: reveal the website (overlay wipes up, hero scroll-reveals + nav links start)
-            root.classList.add('intro-wipe');
-            window.dispatchEvent(new CustomEvent('portfolio:intro-wipe'));
-            let wiped = false;
-            const wipeDone = () => { if (!wiped) { wiped = true; finish(); } };
-            overlay.addEventListener('transitionend', wipeDone, { once: true });
-            setTimeout(wipeDone, 1200); // fallback
-          };
-        }, 450);
-      };
-    });
-  })();
-
   // 0b. HYPERSPEED BACKGROUND (fixed behind the whole page)
   const hyperHost = document.getElementById('hyperspeed');
   if (hyperHost && window.Hyperspeed && !hyperHost.dataset.initialized) {
@@ -409,12 +323,6 @@ function runPortfolioAnimations() {
       return 'base';
     };
 
-    const heroSection = document.getElementById('home');
-    const heroSet = new Set(
-      heroSection ? observedElements.filter((el) => heroSection.contains(el)) : []
-    );
-
-    let heroObserved = false;
     let enterObservers = {};
     let exitObservers = {};
 
@@ -452,7 +360,6 @@ function runPortfolioAnimations() {
       });
 
       observedElements.forEach((el) => {
-        if (heroSet.has(el) && !heroObserved) return;
         const bucket = getBucket(el);
         enterObservers[bucket].observe(el);
         exitObservers[bucket].observe(el);
@@ -463,13 +370,12 @@ function runPortfolioAnimations() {
       const vh = window.innerHeight;
       const sy = window.scrollY;
       const maxY = document.documentElement.scrollHeight;
-      const atTop = sy <= 4 && heroObserved;
+      const atTop = sy <= 4;
       const atBottom = vh + sy >= maxY - 6;
       if (!atTop && !atBottom) return;
 
       observedElements.forEach((el) => {
         if (el.classList.contains('is-revealed')) return;
-        if (heroSet.has(el) && !heroObserved) return;
         const rect = el.getBoundingClientRect();
         if (rect.bottom > 0 && rect.top <= vh + 70) {
           setRevealState(el, true);
@@ -489,35 +395,13 @@ function runPortfolioAnimations() {
     window.addEventListener('scroll', onScrollRevealCheck, { passive: true });
 
     buildObservers();
+    // Immediately reveal elements already in view on load
+    setTimeout(revealVisibleEdges, 50);
 
     const bpQuery = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
     const onBreakpointChange = () => buildObservers();
     if (bpQuery && bpQuery.addEventListener) {
       bpQuery.addEventListener('change', onBreakpointChange);
-    }
-
-    const startHeroObservation = () => {
-      if (heroObserved) return;
-      heroObserved = true;
-      requestAnimationFrame(() => {
-        heroSet.forEach((el) => {
-          const bucket = getBucket(el);
-          if (enterObservers[bucket]) enterObservers[bucket].observe(el);
-          if (exitObservers[bucket]) exitObservers[bucket].observe(el);
-        });
-        revealVisibleEdges();
-      });
-    };
-
-    if (!root.classList.contains('intro-active') || root.classList.contains('intro-wipe')) {
-      startHeroObservation();
-    } else {
-      window.addEventListener('portfolio:intro-wipe', startHeroObservation, { once: true });
-      setTimeout(() => {
-        if (!root.classList.contains('intro-active') || root.classList.contains('intro-wipe')) {
-          startHeroObservation();
-        }
-      }, 9100);
     }
 
     window.addEventListener('pagehide', () => {
@@ -539,9 +423,9 @@ function runPortfolioAnimations() {
 }
 
 if (document.readyState === 'complete' || document.readyState === 'interactive') {
-  setTimeout(runPortfolioAnimations, 100);
+  setTimeout(runPortfolioAnimations, 50);
 } else {
   window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(runPortfolioAnimations, 100);
+    setTimeout(runPortfolioAnimations, 50);
   });
 }
