@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+function runPortfolioAnimations() {
 
   // 0. ENTRY ANIMATION
   //    Logo appears centered -> travels to the navbar logo -> overlay wipes away to reveal the site
@@ -88,41 +88,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 0b. HYPERSPEED BACKGROUND (fixed behind the whole page)
   const hyperHost = document.getElementById('hyperspeed');
-  if (hyperHost && window.Hyperspeed) {
-    new window.Hyperspeed(hyperHost, {
-      curve: 'winding',
-      curvature: 1,
-      speed: 1,
-      boost: 3,
-      fov: 90,
-      boostFov: 130,
-      lanes: 3,
-      roadWidth: 10,
-      medianWidth: 2,
-      density: 40,
-      trailLength: 1,
-      lightSize: 1,
-      poles: 20,
-      dust: 100,
-      glow: 0.6,
-      reflections: 0.5,
-      roadOpacity: 0.1,
-      steer: 0.35,
-      tailColors: ['#d856bf', '#6750a2', '#c247ac'],
-      headColors: ['#03b3c3', '#0e5ea5', '#324555'],
-      poleColors: ['#03b3c3'],
-      interactive: true, // click / tap (or hold) anywhere to boost
-      reducedMotion: 'ignore' // laptops with "reduce motion" on were getting a slowed, non-interactive background
-    });
-  } else if (hyperHost) {
-    hyperHost.dataset.status = 'script-missing';
-    console.warn('[Hyperspeed] hyperspeed.js did not load. Check that it sits next to index.html.');
+  if (hyperHost && window.Hyperspeed && !hyperHost.dataset.initialized) {
+    hyperHost.dataset.initialized = 'true';
+    try {
+      new window.Hyperspeed(hyperHost, {
+        curve: 'winding',
+        curvature: 1,
+        speed: 1,
+        boost: 3,
+        fov: 90,
+        boostFov: 130,
+        lanes: 3,
+        roadWidth: 10,
+        medianWidth: 2,
+        density: 40,
+        trailLength: 1,
+        lightSize: 1,
+        poles: 20,
+        dust: 100,
+        glow: 0.6,
+        reflections: 0.5,
+        roadOpacity: 0.1,
+        steer: 0.35,
+        tailColors: ['#d856bf', '#6750a2', '#c247ac'],
+        headColors: ['#03b3c3', '#0e5ea5', '#324555'],
+        poleColors: ['#03b3c3'],
+        interactive: true,
+        reducedMotion: 'ignore'
+      });
+    } catch (err) {
+      console.error('Hyperspeed error:', err);
+    }
   }
 
   const prefersReducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const hasFinePointer = Boolean(window.matchMedia && window.matchMedia('(pointer: fine)').matches);
 
-  // 1. CUSTOM CURSOR (fine pointer & motion-safe only)
+  // 1. CUSTOM CURSOR
   const cursorDot = document.getElementById('cursorDot');
   const cursorRing = document.getElementById('cursorRing');
 
@@ -139,7 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
       cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
     }, { passive: true });
 
-    // Smooth lerp follow for outer ring
     function renderCursor() {
       ringX += (mouseX - ringX) * 0.18;
       ringY += (mouseY - ringY) * 0.18;
@@ -148,7 +149,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     cursorRaf = requestAnimationFrame(renderCursor);
 
-    // Hover effect on links and buttons
     const interactive = document.querySelectorAll('a, button, .project-card, .creative-service-card');
     interactive.forEach(el => {
       el.addEventListener('mouseenter', () => {
@@ -168,15 +168,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. NAVBAR: always fixed at the top, compact pill on scroll,
-  //    scroll-progress line, and a sliding highlight that follows hover + the section in view
+  // 2. NAVBAR
   const navbar = document.getElementById('navbar');
   const navProgress = document.getElementById('navProgress');
   const desktopNav = document.querySelector('.desktop-nav');
   const navIndicator = document.getElementById('navIndicator');
   const navLinks = document.querySelectorAll('.desktop-nav .nav-link');
   const navContent = navbar ? navbar.querySelector('.nav-content') : null;
-  const spyIds = ['services', 'work', 'about', 'contact']; // must match the order on the page
+  const spyIds = ['services', 'work', 'about', 'contact'];
   let activeLink = null;
   let hoverLink = null;
   let navTicking = false;
@@ -193,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
     navIndicator.style.transform = `translateX(${r.left - nr.left - desktopNav.clientLeft}px)`;
     navIndicator.style.opacity = '1';
     if (instant || navIndicator.style.transition === 'none') {
-      void navIndicator.offsetWidth; // flush, then restore the CSS transition
+      void navIndicator.offsetWidth;
       navIndicator.style.transition = '';
     }
   }
@@ -204,13 +203,11 @@ document.addEventListener('DOMContentLoaded', () => {
     navbar.classList.toggle('scrolled', y > 40);
     navbar.classList.remove('nav-hidden');
 
-    // Scroll progress line
     if (navProgress) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       navProgress.style.setProperty('--p', (max > 0 ? Math.min(y / max, 1) : 0).toFixed(4));
     }
 
-    // Scroll-spy: highlight the link for the section in view
     const mid = window.innerHeight * 0.4;
     let current = null;
     spyIds.forEach(id => {
@@ -239,7 +236,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (desktopNav) {
     desktopNav.addEventListener('mouseleave', () => { hoverLink = null; moveIndicator(activeLink); });
   }
-  // The pill resizes when it shrinks: realign the highlight once that finishes
   if (navContent) {
     navContent.addEventListener('transitionend', (e) => {
       if (e.propertyName === 'max-width') moveIndicator(hoverLink || activeLink, true);
@@ -284,30 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. HERO ROLE FLIPPER ANIMATION
-  const roles = ["Freelancer", "Designer", "Developer"]; // not "Consultant": the title's last line already says it
-  const roleFlipper = document.getElementById('roleFlipper');
-  let currentRoleIndex = 0;
-
-  if (roleFlipper) {
-    setInterval(() => {
-      roleFlipper.style.opacity = '0';
-      roleFlipper.style.transform = 'translateY(-15px)';
-
-      setTimeout(() => {
-        currentRoleIndex = (currentRoleIndex + 1) % roles.length;
-        roleFlipper.textContent = roles[currentRoleIndex];
-        roleFlipper.style.transform = 'translateY(15px)';
-
-        setTimeout(() => {
-          roleFlipper.style.opacity = '1';
-          roleFlipper.style.transform = 'translateY(0)';
-        }, 50);
-      }, 300);
-    }, 2400);
-  }
-
-  // 5. 3D CARD TILT ON SERVICES (desktop fine pointer only)
+  // 5. 3D CARD TILT ON SERVICES
   const tiltCards = document.querySelectorAll('.creative-service-card');
   if (hasFinePointer && !prefersReducedMotion) {
     tiltCards.forEach(card => {
@@ -316,23 +289,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
-
         const rotateX = ((y - centerY) / centerY) * -6;
         const rotateY = ((x - centerX) / centerX) * 6;
-
         card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
       });
-
       card.addEventListener('mouseleave', () => {
         card.style.transform = '';
       });
     });
   }
 
-  // 6. BIDIRECTIONAL SCROLL-REVEAL ENGINE (direction-aware IntersectionObservers)
+  // 6. BIDIRECTIONAL SCROLL-REVEAL ENGINE
   (function initScrollReveals() {
     const root = document.documentElement;
     const allRevealElements = Array.from(document.querySelectorAll('[data-reveal]'));
@@ -352,8 +321,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // Nested reveals inside .project-card follow their parent card synchronously so they never
-    // trigger off-sync while the overflow:hidden card is opacity:0 or translated.
     const observedElements = allRevealElements.filter((el) => {
       const parentCard = el.closest('.project-card');
       return !parentCard || parentCard === el;
@@ -364,15 +331,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const cancelStatAnim = (counterEl) => {
       const timer = statTimers.get(counterEl);
-      if (timer) {
-        clearTimeout(timer);
-        statTimers.delete(counterEl);
-      }
+      if (timer) { clearTimeout(timer); statTimers.delete(counterEl); }
       const raf = statRafs.get(counterEl);
-      if (raf) {
-        cancelAnimationFrame(raf);
-        statRafs.delete(counterEl);
-      }
+      if (raf) { cancelAnimationFrame(raf); statRafs.delete(counterEl); }
     };
 
     const resetStatCounter = (el) => {
@@ -413,12 +374,10 @@ document.addEventListener('DOMContentLoaded', () => {
           };
           statRafs.set(counterEl, requestAnimationFrame(tick));
         }, baseDelay);
-
         statTimers.set(counterEl, timer);
       });
     };
 
-    // Prime counters at 0 before their first scroll-reveal
     observedElements.forEach((el) => resetStatCounter(el));
 
     const setRevealState = (el, visible) => {
@@ -428,9 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         el.classList.remove('is-revealed');
         resetStatCounter(el);
-        if (el.style.transform) {
-          el.style.transform = '';
-        }
+        if (el.style.transform) el.style.transform = '';
       }
 
       if (el.classList.contains('project-card')) {
@@ -472,48 +429,24 @@ document.addEventListener('DOMContentLoaded', () => {
       disconnectAll();
       const mobile = window.innerWidth <= 768;
 
-      // Compensate rootMargin for CSS initial translateY (±55px desktop, ±30px mobile) so EVERY
-      // direction triggers once its natural position is ~32px inside desktop (~18px mobile) viewport.
       const enterMargins = mobile
-        ? {
-            base: '-14px 0px -18px 0px',
-            up: '-44px 0px 12px 0px',
-            down: '16px 0px -48px 0px'
-          }
-        : {
-            base: '-24px 0px -32px 0px',
-            up: '-75px 0px 23px 0px',
-            down: '30px 0px -87px 0px'
-          };
+        ? { base: '-14px 0px -18px 0px', up: '-44px 0px 12px 0px', down: '16px 0px -48px 0px' }
+        : { base: '-24px 0px -32px 0px', up: '-75px 0px 23px 0px', down: '30px 0px -87px 0px' };
 
-      // Reset promptly as elements exit the viewport while keeping hysteresis >= translateY
-      // on the edge where un-revealing shifts the bounding box back toward the viewport.
       const exitMargins = mobile
-        ? {
-            base: '10px 0px 10px 0px',
-            up: '40px 0px 10px 0px',
-            down: '10px 0px 40px 0px'
-          }
-        : {
-            base: '12px 0px 12px 0px',
-            up: '68px 0px 12px 0px',
-            down: '12px 0px 68px 0px'
-          };
+        ? { base: '10px 0px 10px 0px', up: '40px 0px 10px 0px', down: '10px 0px 40px 0px' }
+        : { base: '12px 0px 12px 0px', up: '68px 0px 12px 0px', down: '12px 0px 68px 0px' };
 
       ['base', 'up', 'down'].forEach((bucket) => {
         enterObservers[bucket] = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setRevealState(entry.target, true);
-            }
+            if (entry.isIntersecting) setRevealState(entry.target, true);
           });
         }, { threshold: 0.01, rootMargin: enterMargins[bucket] });
 
         exitObservers[bucket] = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
-            if (!entry.isIntersecting) {
-              setRevealState(entry.target, false);
-            }
+            if (!entry.isIntersecting) setRevealState(entry.target, false);
           });
         }, { threshold: 0, rootMargin: exitMargins[bucket] });
       });
@@ -603,56 +536,12 @@ document.addEventListener('DOMContentLoaded', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+}
 
-  // 8. CONTACT FORM SUBMISSION
-  const contactForm = document.getElementById('contactForm');
-  const successMsg = document.getElementById('formSuccessMessage');
-  const submitBtn = document.getElementById('submitBtn');
-
-  if (contactForm && successMsg && submitBtn) {
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const originalBtnText = submitBtn.innerHTML;
-      submitBtn.innerHTML = '<span>Sending Message...</span>';
-      submitBtn.disabled = true;
-
-      // Remove any existing error banner
-      const existingError = contactForm.querySelector('.form-error-banner');
-      if (existingError) existingError.remove();
-
-      try {
-        const formData = {
-          name: document.getElementById('name').value,
-          email: document.getElementById('email').value,
-          budget: document.getElementById('budget').value,
-          message: document.getElementById('message').value
-        };
-
-        const response = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData)
-        });
-
-        const result = await response.json();
-
-        if (response.ok && result.success) {
-          contactForm.style.display = 'none';
-          successMsg.classList.remove('hidden');
-        } else {
-          throw new Error(result.error || 'Failed to send message');
-        }
-      } catch (err) {
-        console.error('Contact submission error:', err);
-        const errorBanner = document.createElement('div');
-        errorBanner.className = 'form-error-banner';
-        errorBanner.style.cssText = 'background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px;';
-        errorBanner.textContent = err.message || 'Something went wrong. Please try again later.';
-        contactForm.prepend(errorBanner);
-        submitBtn.innerHTML = originalBtnText;
-        submitBtn.disabled = false;
-      }
-    });
-  }
-
-});
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  setTimeout(runPortfolioAnimations, 100);
+} else {
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(runPortfolioAnimations, 100);
+  });
+}
