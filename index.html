@@ -6,6 +6,21 @@
   <title>Pavan Ambulkar | Freelance Web Developer</title>
   <meta name="description" content="Freelance web developer building fast, modern, responsive websites for small businesses and startups.">
 
+  <!-- Entry animation flag: runs before first paint so the site never flashes before the intro. -->
+  <script>
+    (function () {
+      var RESPECT_REDUCED_MOTION = false;
+      var skipIntro = window.location.search.indexOf('autostart=1') !== -1;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!skipIntro && !(RESPECT_REDUCED_MOTION && reduce)) {
+        document.documentElement.classList.add('intro-active');
+        setTimeout(function () {
+          document.documentElement.classList.remove('intro-active', 'intro-wipe');
+        }, 9000);
+      }
+    })();
+  </script>
+
   <!-- Site icon -->
   <link rel="icon" type="image/jpeg" href="/logo.jpg?v=2">
   <link rel="apple-touch-icon" href="/logo.jpg?v=2">
@@ -16,14 +31,14 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
+  <!-- Entry animation overlay (flying logo is orchestrated by React animation hook) -->
+  <div class="intro-overlay" id="introOverlay" aria-hidden="true"></div>
+
   <!-- Custom Mouse Cursor -->
   <div class="cursor-dot" id="cursorDot"></div>
   <div class="cursor-ring" id="cursorRing"></div>
 
   <div id="root"></div>
-
-  <script src="/hyperspeed.js"></script>
-  <script src="/script.js"></script>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
